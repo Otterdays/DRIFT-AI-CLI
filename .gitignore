@@ -1,0 +1,24 @@
+# Rust
+renderer/target/
+
+# Node/Deno
+node_modules/
+.deno/
+
+# Env / secrets
+.env
+.env.local
+*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Build output
+dist/

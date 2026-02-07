@@ -1,0 +1,58 @@
+syntax = "proto3";
+
+package driftwire;
+
+// Core wire protocol for Renderer <-> Agent communication
+
+service DriftWire {
+  // Bidirectional stream for real-time communication
+  rpc Connect(stream RendererMessage) returns (stream AgentMessage);
+}
+
+message RendererMessage {
+  oneof payload {
+    KeyInput key = 1;
+    ViewportResize resize = 2;
+    ModeChange mode = 3;
+  }
+}
+
+message AgentMessage {
+  oneof payload {
+    TokenChunk token = 1;
+    ToolInvocation tool = 2;
+    Checkpoint checkpoint = 3;
+  }
+  uint64 sequence_id = 10;
+}
+
+message KeyInput {
+  string key = 1;
+  bool ctrl = 2;
+  bool alt = 3;
+  bool shift = 4;
+}
+
+message ViewportResize {
+  uint32 width = 1;
+  uint32 height = 2;
+}
+
+message ModeChange {
+  string mode = 1; // INSERT, COMMAND, VISUAL
+}
+
+message TokenChunk {
+  string text = 1;
+  bool is_final = 2;
+}
+
+message ToolInvocation {
+  string tool_name = 1;
+  string args_json = 2;
+}
+
+message Checkpoint {
+  string git_ref = 1;
+  string description = 2;
+}
